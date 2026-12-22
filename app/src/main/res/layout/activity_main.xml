@@ -39,6 +39,7 @@
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             app:itemActiveIndicatorStyle="@style/Widget.SW.NavIndicator"
+            app:itemIconSize="22dp"
             app:itemIconTint="@color/nav_item_color"
             app:itemTextColor="@color/nav_item_color"
             app:labelVisibilityMode="labeled"

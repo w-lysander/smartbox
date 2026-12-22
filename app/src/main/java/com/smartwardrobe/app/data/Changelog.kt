@@ -11,6 +11,15 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.18.1",
+            date = "2026-12-22",
+            items = listOf(
+                "检查更新的版本号改为标题下方的副标题，所有功能行对齐一致",
+                "修复首页与「我的」页底部内容被导航栏遮挡",
+                "统一底部导航图标尺寸，平衡各图标视觉大小"
+            )
+        ),
+        VersionNote(
             version = "1.18.0",
             date = "2026-12-22",
             items = listOf(
