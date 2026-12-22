@@ -331,7 +331,13 @@ class ProfileFragment : Fragment() {
                     }
                     binding.tvUpdateValue.text =
                         getString(R.string.update_new_value, info.latestVersion)
-                    showUpdateDialog(info)
+                    val cached = UpdateChecker.downloadedApk(ctx, info)
+                    if (cached != null) {
+                        toast(getString(R.string.update_local_ready, info.latestVersion))
+                        installApk(ctx, cached)
+                    } else {
+                        showUpdateDialog(info)
+                    }
                 }
                 .onFailure { error ->
                     toast(
@@ -362,6 +368,12 @@ class ProfileFragment : Fragment() {
     }
 
     private fun downloadUpdate(ctx: android.content.Context, info: UpdateInfo) {
+        val cached = UpdateChecker.downloadedApk(ctx, info)
+        if (cached != null) {
+            toast(getString(R.string.update_local_ready, info.latestVersion))
+            installApk(ctx, cached)
+            return
+        }
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.update_title)
             .setMessage(getString(R.string.update_downloading, 0))

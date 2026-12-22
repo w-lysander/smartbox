@@ -353,6 +353,7 @@
     <string name="update_new_value">可更新到 %1$s</string>
     <string name="update_download">下载并安装</string>
     <string name="update_later">稍后</string>
+    <string name="update_local_ready">已找到下载好的 %1$s 安装包，正在打开安装</string>
     <string name="update_downloading">正在下载 %1$d%%</string>
     <string name="update_download_failed">下载失败：%1$s</string>
     <string name="update_open_failed">无法打开安装程序</string>

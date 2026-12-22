@@ -11,6 +11,14 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.18.3",
+            date = "2026-12-22",
+            items = listOf(
+                "检查更新时若本地已存在同版本安装包，直接打开安装，不再重复下载",
+                "安装包大小与发布记录不一致时自动清理残包，避免装到损坏文件"
+            )
+        ),
+        VersionNote(
             version = "1.18.2",
             date = "2026-12-22",
             items = listOf(

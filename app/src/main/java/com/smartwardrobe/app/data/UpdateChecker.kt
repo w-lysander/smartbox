@@ -109,6 +109,22 @@ object UpdateChecker {
         }
     }
 
+    /**
+     * 检查本地是否已经下好该版本的安装包。
+     * 文件大小与 Release 记录不一致时视为未下完，直接清理，避免安装损坏的包。
+     */
+    fun downloadedApk(context: Context, info: UpdateInfo): File? {
+        val dir = File(context.cacheDir, "updates")
+        val target = File(dir, "smart-wardrobe-${info.latestVersion}.apk")
+        if (!target.isFile) return null
+        if (target.length() <= 0L) return null
+        if (info.apkSize > 0L && target.length() != info.apkSize) {
+            target.delete()
+            return null
+        }
+        return target
+    }
+
     fun compareVersions(left: String, right: String): Int {
         val a = left.split('.', '-', '+').mapNotNull { it.toIntOrNull() }
         val b = right.split('.', '-', '+').mapNotNull { it.toIntOrNull() }
