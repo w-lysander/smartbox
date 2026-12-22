@@ -11,6 +11,14 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.18.2",
+            date = "2026-12-22",
+            items = listOf(
+                "修复首页搭配说明最后一行被卡片裁切、显示不全",
+                "多行说明文字改用比例行距，系统字体放大时也不会被截断"
+            )
+        ),
+        VersionNote(
             version = "1.18.1",
             date = "2026-12-22",
             items = listOf(

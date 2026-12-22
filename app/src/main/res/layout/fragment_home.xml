@@ -509,6 +509,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="top"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
@@ -524,7 +526,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
-                    android:lineSpacingExtra="3dp"
+                    android:lineSpacingMultiplier="1.15"
                     android:text="出门前先更新一下天气吧"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp" />
