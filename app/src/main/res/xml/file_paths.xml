@@ -6,4 +6,7 @@
     <external-files-path
         name="preview_images"
         path="Pictures/" />
+    <cache-path
+        name="updates"
+        path="updates/" />
 </paths>

@@ -1,0 +1,87 @@
+package com.smartwardrobe.app.data
+
+data class VersionNote(
+    val version: String,
+    val date: String,
+    val items: List<String>
+)
+
+/** 应用内更新日志，随版本发布同步维护。 */
+object Changelog {
+
+    val NOTES = listOf(
+        VersionNote(
+            version = "1.18.0",
+            date = "2026-12-22",
+            items = listOf(
+                "新增应用内检查更新，可从 GitHub 直接下载并安装新版本",
+                "新增帮助与反馈页面，可查看常见问题并提交问题",
+                "新增更新日志，回顾每个版本的变化"
+            )
+        ),
+        VersionNote(
+            version = "1.17.0",
+            date = "2026-12-22",
+            items = listOf(
+                "首个正式版发布到 GitHub",
+                "新增秋衣、睡衣、睡裤、套装分类",
+                "修复部分界面文字显示不全"
+            )
+        ),
+        VersionNote(
+            version = "1.16.0",
+            date = "2026-12-22",
+            items = listOf(
+                "下载本地模型后自动启用，修复推荐提示 AI 不可用",
+                "AI 设置可直接选择手机里已安装的模型",
+                "本地模型下载与删除按钮重新排版",
+                "新增图像识别模型配置与图像识别入口"
+            )
+        ),
+        VersionNote(
+            version = "1.15.0",
+            date = "2026-12-21",
+            items = listOf(
+                "新增 GLM-4V、通义 VL 等图像识别模型预设",
+                "推荐加入颜色搭配，换一套更随机",
+                "AI 推荐按类别、标签和颜色挑选衣物"
+            )
+        ),
+        VersionNote(
+            version = "1.14.0",
+            date = "2026-12-21",
+            items = listOf(
+                "支持同时保留多个本地模型并切换",
+                "新增速度优先模式，出字更快",
+                "AI 设置可清空对话记忆"
+            )
+        ),
+        VersionNote(
+            version = "1.13.0",
+            date = "2026-12-20",
+            items = listOf(
+                "支持修改历史穿搭",
+                "支持导出、导入衣物数据",
+                "新增旅行计划与未来穿搭",
+                "新增衣物利用率统计"
+            )
+        ),
+        VersionNote(
+            version = "1.12.0",
+            date = "2026-12-20",
+            items = listOf(
+                "试穿支持多选内衣、内裤、秋裤与多件内搭",
+                "穿戴预览支持一键展示与附加单品"
+            )
+        ),
+        VersionNote(
+            version = "1.11.0",
+            date = "2026-12-20",
+            items = listOf(
+                "新增一键分类与打标签",
+                "新增围巾、手套、项链、玩偶等分类",
+                "支持旋转衣物照片"
+            )
+        )
+    )
+}

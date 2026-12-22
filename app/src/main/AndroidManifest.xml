@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -141,6 +142,14 @@
             android:name=".ui.TravelActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.HelpActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.ChangelogActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

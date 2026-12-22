@@ -6,7 +6,10 @@ import com.smartwardrobe.app.data.DistrictDirectory
 import com.smartwardrobe.app.data.CityResult
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.format.Formatter
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +18,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -32,6 +36,8 @@ import com.smartwardrobe.app.data.IconThemes
 import com.smartwardrobe.app.data.LocalLlm
 import com.smartwardrobe.app.data.Prefs
 import com.smartwardrobe.app.data.StyleOptions
+import com.smartwardrobe.app.data.UpdateChecker
+import com.smartwardrobe.app.data.UpdateInfo
 import com.smartwardrobe.app.data.UsageStats
 import com.smartwardrobe.app.data.UsageStatus
 import com.smartwardrobe.app.data.WardrobeBackup
@@ -149,6 +155,14 @@ class ProfileFragment : Fragment() {
         }
         binding.rowTravel.setOnClickListener {
             startActivity(Intent(requireContext(), TravelActivity::class.java))
+        }
+        binding.tvUpdateValue.text = getString(R.string.update_value, BuildConfig.VERSION_NAME)
+        binding.rowUpdate.setOnClickListener { checkUpdate() }
+        binding.rowChangelog.setOnClickListener {
+            startActivity(Intent(requireContext(), ChangelogActivity::class.java))
+        }
+        binding.rowHelp.setOnClickListener {
+            startActivity(Intent(requireContext(), HelpActivity::class.java))
         }
         binding.btnExportWardrobe.setOnClickListener {
             val name = "拾衣衣物备份_" +
@@ -303,6 +317,96 @@ class ProfileFragment : Fragment() {
             prefs.latitude,
             prefs.longitude
         )
+    }
+
+    private fun checkUpdate() {
+        val ctx = context ?: return
+        toast(getString(R.string.update_checking))
+        lifecycleScope.launch {
+            UpdateChecker.check()
+                .onSuccess { info ->
+                    if (info == null || !info.isNewerThan(BuildConfig.VERSION_NAME)) {
+                        toast(getString(R.string.update_latest, BuildConfig.VERSION_NAME))
+                        return@onSuccess
+                    }
+                    binding.tvUpdateValue.text =
+                        getString(R.string.update_new_value, info.latestVersion)
+                    showUpdateDialog(info)
+                }
+                .onFailure { error ->
+                    toast(
+                        getString(
+                            R.string.update_check_failed,
+                            error.message ?: "网络异常"
+                        )
+                    )
+                }
+        }
+    }
+
+    private fun showUpdateDialog(info: UpdateInfo) {
+        val ctx = context ?: return
+        val message = buildString {
+            append(getString(R.string.update_available, info.latestVersion))
+            if (info.notes.isNotBlank()) {
+                append("\n\n")
+                append(info.notes.take(900))
+            }
+        }
+        MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.update_title)
+            .setMessage(message)
+            .setNegativeButton(R.string.update_later, null)
+            .setPositiveButton(R.string.update_download) { _, _ -> downloadUpdate(ctx, info) }
+            .show()
+    }
+
+    private fun downloadUpdate(ctx: android.content.Context, info: UpdateInfo) {
+        val dialog = MaterialAlertDialogBuilder(ctx)
+            .setTitle(R.string.update_title)
+            .setMessage(getString(R.string.update_downloading, 0))
+            .setCancelable(false)
+            .create()
+        dialog.show()
+        lifecycleScope.launch {
+            runCatching {
+                UpdateChecker.download(ctx, info.apkUrl, info.latestVersion) { percent ->
+                    activity?.runOnUiThread {
+                        dialog.setMessage(getString(R.string.update_downloading, percent))
+                    }
+                }
+            }.onSuccess { file ->
+                dialog.dismiss()
+                installApk(ctx, file)
+            }.onFailure { error ->
+                dialog.dismiss()
+                toast(getString(R.string.update_download_failed, error.message ?: "网络异常"))
+            }
+        }
+    }
+
+    private fun installApk(ctx: android.content.Context, file: File) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !ctx.packageManager.canRequestPackageInstalls()
+        ) {
+            toast(getString(R.string.update_install_hint))
+            runCatching {
+                startActivity(
+                    Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:${ctx.packageName}")
+                    )
+                )
+            }
+            return
+        }
+        val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(uri, "application/vnd.android.package-archive")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { startActivity(intent) }
+            .onFailure { toast(getString(R.string.update_open_failed)) }
     }
 
     private fun bindStats() {
