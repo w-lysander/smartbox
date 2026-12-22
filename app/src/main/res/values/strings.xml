@@ -353,6 +353,16 @@
     <string name="update_new_value">可更新到 %1$s</string>
     <string name="update_download">下载并安装</string>
     <string name="update_later">稍后</string>
+    <string name="widget_name">拾衣 · 今日穿搭</string>
+    <string name="widget_entry">桌面小组件</string>
+    <string name="widget_entry_desc">在桌面展示今日穿搭、旅行计划或历史穿搭</string>
+    <string name="widget_value_today">今日穿搭</string>
+    <string name="widget_value_travel">旅行计划</string>
+    <string name="widget_value_diy">DIY 穿搭</string>
+    <string name="widget_value_history">历史穿搭</string>
+    <string name="widget_picker_title">小组件展示内容</string>
+    <string name="widget_picker_hint">选择后，已添加到桌面的小组件会立即刷新</string>
+    <string name="widget_changed">桌面小组件已切换为「%1$s」</string>
     <string name="update_local_ready">已找到下载好的 %1$s 安装包，正在打开安装</string>
     <string name="update_downloading">正在下载 %1$d%%</string>
     <string name="update_download_failed">下载失败：%1$s</string>

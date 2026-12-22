@@ -11,6 +11,15 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.19.0",
+            date = "2026-12-22",
+            items = listOf(
+                "新增桌面小组件，可在桌面直接查看今日穿搭、旅行计划、DIY 穿搭或历史穿搭",
+                "「我的 - 桌面小组件」可切换展示内容，切换后小组件立即刷新",
+                "小组件点击可直接打开拾衣，每 30 分钟自动刷新一次"
+            )
+        ),
+        VersionNote(
             version = "1.18.3",
             date = "2026-12-22",
             items = listOf(

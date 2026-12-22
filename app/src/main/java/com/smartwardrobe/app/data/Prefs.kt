@@ -92,6 +92,13 @@ class Prefs(context: Context) {
             sp.edit().putString(KEY_UI_THEME, value).apply()
         }
 
+    /** 桌面小组件展示的内容：today / travel / diy / history。 */
+    var widgetMode: String
+        get() = sp.getString(KEY_WIDGET_MODE, "today") ?: "today"
+        set(value) {
+            sp.edit().putString(KEY_WIDGET_MODE, value).apply()
+        }
+
     /** AI 或用户新增的自定义分类与标签，和内置预置合并使用。 */
     var customCategories: List<String>
         get() = sp.getString(KEY_CUSTOM_CATEGORIES, "").orEmpty()
@@ -275,6 +282,7 @@ class Prefs(context: Context) {
         private const val KEY_THEME = "theme_mode"
         private const val KEY_ICON = "icon_theme"
         private const val KEY_UI_THEME = "ui_theme"
+        private const val KEY_WIDGET_MODE = "widget_mode"
         private const val KEY_CUSTOM_CATEGORIES = "custom_categories"
         private const val KEY_CUSTOM_TAGS = "custom_tags"
         private const val KEY_AI_SUMMARY = "ai_chat_summary"

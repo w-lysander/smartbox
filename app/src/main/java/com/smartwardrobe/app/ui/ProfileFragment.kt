@@ -47,6 +47,7 @@ import com.smartwardrobe.app.databinding.DialogBodyProfileBinding
 import com.smartwardrobe.app.databinding.DialogCitySearchBinding
 import com.smartwardrobe.app.databinding.FragmentProfileBinding
 import com.smartwardrobe.app.util.LocationHelper
+import com.smartwardrobe.app.widget.OutfitWidgetProvider
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -136,6 +137,7 @@ class ProfileFragment : Fragment() {
         bindUiTheme()
         binding.rowIcon.setOnClickListener { showIconPicker() }
         binding.rowSkin.setOnClickListener { showSkinPicker() }
+        bindWidgetRow()
         binding.switchHoliday.isChecked = prefs.holidayEnabled
         binding.switchHoliday.setOnCheckedChangeListener { _, checked ->
             prefs.holidayEnabled = checked
@@ -233,6 +235,39 @@ class ProfileFragment : Fragment() {
 
     private fun bindUiTheme() {
         binding.tvSkinValue.text = IconThemes.find(prefs.uiTheme).title
+    }
+
+    private fun bindWidgetRow() {
+        binding.tvWidgetValue.text = widgetLabel(prefs.widgetMode)
+        binding.rowWidget.setOnClickListener { showWidgetPicker() }
+    }
+
+    private fun widgetLabel(mode: String): String = getString(
+        when (mode) {
+            "travel" -> R.string.widget_value_travel
+            "diy" -> R.string.widget_value_diy
+            "history" -> R.string.widget_value_history
+            else -> R.string.widget_value_today
+        }
+    )
+
+    private fun showWidgetPicker() {
+        val modes = listOf("today", "travel", "diy", "history")
+        val labels = modes.map { widgetLabel(it) }
+        val current = modes.indexOf(prefs.widgetMode).coerceAtLeast(0)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.widget_picker_title)
+            .setMessage(R.string.widget_picker_hint)
+            .setSingleChoiceItems(labels.toTypedArray(), current) { dialog, which ->
+                val mode = modes[which]
+                prefs.widgetMode = mode
+                bindWidgetRow()
+                OutfitWidgetProvider.refresh(requireContext())
+                dialog.dismiss()
+                toast(getString(R.string.widget_changed, widgetLabel(mode)))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun showSkinPicker() {

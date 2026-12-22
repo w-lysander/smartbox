@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment
 import com.smartwardrobe.app.R
 import com.smartwardrobe.app.databinding.ActivityMainBinding
 import com.smartwardrobe.app.util.LocationHelper
+import com.smartwardrobe.app.widget.OutfitWidgetProvider
 
 class MainActivity : AppCompatActivity() {
 
@@ -60,6 +61,12 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt(STATE_TAB, binding.bottomNav.selectedItemId)
         super.onSaveInstanceState(outState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 回到前台时同步桌面小组件，保证展示的是最近的穿搭记录
+        OutfitWidgetProvider.refresh(this)
     }
 
     private fun applyWindowInsets() {
