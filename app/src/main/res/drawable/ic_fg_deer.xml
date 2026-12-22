@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 鹿角 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M46,46 C40,40 38,32 40,26 M40,33 L31,28 M49,40 L44,31"
+        android:strokeColor="#F7E7C6"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M62,46 C68,40 70,32 68,26 M68,33 L77,28 M59,40 L64,31"
+        android:strokeColor="#F7E7C6"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+
+    <!-- 鹿头 -->
+    <path
+        android:fillColor="#F7E7C6"
+        android:pathData="M54,42 C60.6,42 65,48.4 65,55.4 C65,65.4 58.6,74 54,74 C49.4,74 43,65.4 43,55.4 C43,48.4 47.4,42 54,42 Z" />
+
+    <!-- 眼睛 -->
+    <path
+        android:fillColor="#1F5B38"
+        android:pathData="M48.6,55 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#1F5B38"
+        android:pathData="M59.4,55 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+
+    <!-- 鼻头 -->
+    <path
+        android:fillColor="#B98A5E"
+        android:pathData="M54,67 m-2.6,0 a2.6,3.4 0 1,0 5.2,0 a2.6,3.4 0 1,0 -5.2,0" />
+
+    <!-- 飘落的叶子 -->
+    <path
+        android:fillColor="#D9F19B"
+        android:pathData="M74,72 c4.6,-3.4 9.4,-2 10.6,1.6 c-4.6,3.2 -9.2,1.8 -10.6,-1.6 Z" />
+    <path
+        android:fillColor="#D9F19B"
+        android:pathData="M30,68 c-3.6,-2.6 -7.4,-1.4 -8.4,1.4 c3.6,2.4 7.2,1.2 8.4,-1.4 Z" />
+</vector>

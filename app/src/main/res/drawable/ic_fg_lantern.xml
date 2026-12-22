@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 灯绳 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,20 L54,30"
+        android:strokeColor="#F5D77E"
+        android:strokeWidth="2.4" />
+
+    <!-- 上灯盖 -->
+    <path
+        android:fillColor="#F5D77E"
+        android:pathData="M42,31 h24 a2,2 0 0,1 2,2 v2 a2,2 0 0,1 -2,2 h-24 a2,2 0 0,1 -2,-2 v-2 a2,2 0 0,1 2,-2 Z" />
+
+    <!-- 灯身 -->
+    <path
+        android:fillColor="#FFE9B8"
+        android:pathData="M38,38 h32 a6,6 0 0,1 6,6 v20 a6,6 0 0,1 -6,6 h-32 a6,6 0 0,1 -6,-6 v-20 a6,6 0 0,1 6,-6 Z"
+        android:strokeColor="#C79A3E"
+        android:strokeWidth="1.4" />
+
+    <!-- 灯身竖纹 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M46,42 v24 M54,42 v24 M62,42 v24"
+        android:strokeColor="#E5BE6A"
+        android:strokeWidth="1.4" />
+
+    <!-- 下灯盖 -->
+    <path
+        android:fillColor="#F5D77E"
+        android:pathData="M42,71 h24 a2,2 0 0,1 2,2 v2 a2,2 0 0,1 -2,2 h-24 a2,2 0 0,1 -2,-2 v-2 a2,2 0 0,1 2,-2 Z" />
+
+    <!-- 流苏 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,77 L54,83"
+        android:strokeColor="#F5D77E"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#FF8E7A"
+        android:pathData="M54,84 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
+
+    <!-- 水波 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,90 q6,-3.2 12,0 t12,0 t12,0 t12,0"
+        android:strokeColor="#BFF3EA"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+</vector>

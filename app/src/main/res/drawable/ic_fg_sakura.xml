@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 折扇扇面 -->
+    <path
+        android:fillColor="#FFF7F2"
+        android:pathData="M54,82 L26,52 A41,41 0 0,1 82,52 Z"
+        android:strokeColor="#8C3A55"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+
+    <!-- 扇骨 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,82 L40,54 M54,82 L54,50 M54,82 L68,54"
+        android:strokeColor="#E39AB0"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+
+    <!-- 扇坠 -->
+    <path
+        android:fillColor="#8C3A55"
+        android:pathData="M54,82 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+
+    <!-- 飞舞花瓣 -->
+    <path
+        android:fillColor="#FF6E96"
+        android:pathData="M34,34 c3,-2.6 6.4,-2 7.6,0.6 c-3,2.4 -6.2,2 -7.6,-0.6 Z" />
+    <path
+        android:fillColor="#FFB0C6"
+        android:pathData="M70,28 c3.2,-2.2 6.4,-1.4 7.4,1.2 c-3,2.2 -6.2,1.6 -7.4,-1.2 Z" />
+    <path
+        android:fillColor="#FFB0C6"
+        android:pathData="M62,38 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path
+        android:fillColor="#FF6E96"
+        android:pathData="M30,44 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+</vector>

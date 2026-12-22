@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SmartWardrobe" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorTertiary">@color/tertiary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/text_hint</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:colorBackground">@color/warm_bg</item>
+        <item name="android:windowBackground">@color/warm_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.SW.Activity</item>
+    </style>
+
+    <style name="Animation.SW.Activity" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/sw_slide_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/sw_slide_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/sw_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/sw_slide_down_out</item>
+    </style>
+
+    <style name="ShapeAppearance.SW.Rounded8" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SW.Rounded12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SW.Rounded16" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SW.Rounded20" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.SW.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primary_container</item>
+    </style>
+
+    <style name="TextAppearance.SW.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Theme.SmartWardrobe.Opera" parent="Theme.SmartWardrobe">
+        <item name="colorPrimary">@color/opera_primary</item>
+        <item name="colorOnPrimary">@color/opera_on_primary</item>
+        <item name="colorPrimaryContainer">@color/opera_container</item>
+        <item name="colorOnPrimaryContainer">@color/opera_on_container</item>
+        <item name="colorSecondary">@color/opera_secondary</item>
+        <item name="colorSurface">@color/opera_surface</item>
+        <item name="colorOnSurface">@color/opera_text</item>
+        <item name="colorOnSurfaceVariant">@color/opera_text_secondary</item>
+        <item name="colorOutline">@color/opera_hint</item>
+        <item name="colorOutlineVariant">@color/opera_divider</item>
+        <item name="colorSurfaceVariant">@color/opera_container</item>
+        <item name="android:colorBackground">@color/opera_bg</item>
+        <item name="android:windowBackground">@drawable/bg_skin_opera</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="Theme.SmartWardrobe.Sakura" parent="Theme.SmartWardrobe">
+        <item name="colorPrimary">@color/sakura_primary</item>
+        <item name="colorOnPrimary">@color/sakura_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sakura_container</item>
+        <item name="colorOnPrimaryContainer">@color/sakura_on_container</item>
+        <item name="colorSecondary">@color/sakura_secondary</item>
+        <item name="colorSurface">@color/sakura_surface</item>
+        <item name="colorOnSurface">@color/sakura_text</item>
+        <item name="colorOnSurfaceVariant">@color/sakura_text_secondary</item>
+        <item name="colorOutline">@color/sakura_hint</item>
+        <item name="colorOutlineVariant">@color/sakura_divider</item>
+        <item name="colorSurfaceVariant">@color/sakura_container</item>
+        <item name="android:colorBackground">@color/sakura_bg</item>
+        <item name="android:windowBackground">@drawable/bg_skin_sakura</item>
+    </style>
+
+    <style name="Theme.SmartWardrobe.Lantern" parent="Theme.SmartWardrobe">
+        <item name="colorPrimary">@color/lantern_primary</item>
+        <item name="colorOnPrimary">@color/lantern_on_primary</item>
+        <item name="colorPrimaryContainer">@color/lantern_container</item>
+        <item name="colorOnPrimaryContainer">@color/lantern_on_container</item>
+        <item name="colorSecondary">@color/lantern_secondary</item>
+        <item name="colorSurface">@color/lantern_surface</item>
+        <item name="colorOnSurface">@color/lantern_text</item>
+        <item name="colorOnSurfaceVariant">@color/lantern_text_secondary</item>
+        <item name="colorOutline">@color/lantern_hint</item>
+        <item name="colorOutlineVariant">@color/lantern_divider</item>
+        <item name="colorSurfaceVariant">@color/lantern_container</item>
+        <item name="android:colorBackground">@color/lantern_bg</item>
+        <item name="android:windowBackground">@drawable/bg_skin_lantern</item>
+    </style>
+
+    <style name="Theme.SmartWardrobe.Deer" parent="Theme.SmartWardrobe">
+        <item name="colorPrimary">@color/deer_primary</item>
+        <item name="colorOnPrimary">@color/deer_on_primary</item>
+        <item name="colorPrimaryContainer">@color/deer_container</item>
+        <item name="colorOnPrimaryContainer">@color/deer_on_container</item>
+        <item name="colorSecondary">@color/deer_secondary</item>
+        <item name="colorSurface">@color/deer_surface</item>
+        <item name="colorOnSurface">@color/deer_text</item>
+        <item name="colorOnSurfaceVariant">@color/deer_text_secondary</item>
+        <item name="colorOutline">@color/deer_hint</item>
+        <item name="colorOutlineVariant">@color/deer_divider</item>
+        <item name="colorSurfaceVariant">@color/deer_container</item>
+        <item name="android:colorBackground">@color/deer_bg</item>
+        <item name="android:windowBackground">@drawable/bg_skin_deer</item>
+    </style>
+</resources>

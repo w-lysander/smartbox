@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warm_bg">#12100F</color>
+    <color name="surface">#1D1917</color>
+    <color name="surface_variant">#292320</color>
+    <color name="primary">#E4A184</color>
+    <color name="on_primary">#3A1A0C</color>
+    <color name="primary_container">#4A2A1D</color>
+    <color name="on_primary_container">#FFDBCB</color>
+    <color name="secondary">#A9BFA0</color>
+    <color name="on_secondary">#1E2A18</color>
+    <color name="secondary_container">#33402C</color>
+    <color name="on_secondary_container">#DDEBD3</color>
+    <color name="tertiary">#D9AF6A</color>
+    <color name="text_primary">#F4EAE4</color>
+    <color name="text_secondary">#C2B4AC</color>
+    <color name="text_hint">#8E817A</color>
+    <color name="divider">#332B27</color>
+    <color name="danger">#FF8F7D</color>
+    <color name="weather_start">#2F4A72</color>
+    <color name="weather_end">#4C6B78</color>
+    <color name="weather_text_dim">#B9C9DA</color>
+    <color name="launcher_bg">#A45B3F</color>
+
+    <color name="badge_bg">#CC221C19</color>
+    <color name="holiday_start">#4A2E21</color>
+    <color name="holiday_end">#37251D</color>
+    <color name="holiday_text">#F2D9C9</color>
+    <color name="preview_start">#251D19</color>
+    <color name="preview_end">#1A1412</color>
+
+    <color name="glass_start">#E6231E1B</color>
+    <color name="glass_end">#99181210</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+    <color name="scrim_top">#0012100F</color>
+    <color name="scrim_bottom">#12100F</color>
+
+    <color name="term_chip_bg">#2C3A26</color>
+    <color name="term_chip_text">#C9DCB8</color>
+    <color name="look_badge_bg">#332B27</color>
+</resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warm_bg">#FAF6F1</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1EAE3</color>
+    <color name="primary">#A45B3F</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#F7E1D6</color>
+    <color name="on_primary_container">#3C1A0E</color>
+    <color name="secondary">#6E7F65</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#DEE8D6</color>
+    <color name="on_secondary_container">#1E2A18</color>
+    <color name="tertiary">#C08B3E</color>
+    <color name="text_primary">#2B2320</color>
+    <color name="text_secondary">#7A6E68</color>
+    <color name="text_hint">#B3A79F</color>
+    <color name="divider">#EDE5DE</color>
+    <color name="danger">#B3402F</color>
+    <color name="weather_start">#5A7FB8</color>
+    <color name="weather_end">#8FB0D6</color>
+    <color name="weather_text_dim">#D5E2F2</color>
+    <color name="launcher_bg">#A45B3F</color>
+
+    <color name="badge_bg">#E6FFFFFF</color>
+    <color name="holiday_start">#F6D6B8</color>
+    <color name="holiday_end">#FBE9DA</color>
+    <color name="holiday_text">#6B3A22</color>
+    <color name="preview_start">#F3E8DD</color>
+    <color name="preview_end">#E6D5C7</color>
+
+    <color name="glass_start">#E8FFFFFF</color>
+    <color name="glass_end">#B3FFFFFF</color>
+    <color name="glass_stroke">#80FFFFFF</color>
+    <color name="scrim_top">#00FAF6F1</color>
+    <color name="scrim_bottom">#FAF6F1</color>
+
+    <color name="term_chip_bg">#E7F0E2</color>
+    <color name="term_chip_text">#4B6B3F</color>
+    <color name="look_badge_bg">#EFE6DE</color>
+
+    <!-- 歌剧夜 · 芙宁娜风格 -->
+    <color name="opera_bg">#14162E</color>
+    <color name="opera_surface">#1E2145</color>
+    <color name="opera_primary">#8B7BFF</color>
+    <color name="opera_on_primary">#FFFFFF</color>
+    <color name="opera_container">#2E2A63</color>
+    <color name="opera_on_container">#E6E1FF</color>
+    <color name="opera_secondary">#7CC8FF</color>
+    <color name="opera_text">#F3F0FF</color>
+    <color name="opera_text_secondary">#B9BDE0</color>
+    <color name="opera_hint">#7E85B5</color>
+    <color name="opera_divider">#2C3160</color>
+
+    <!-- 樱语 · 小乔风格 -->
+    <color name="sakura_bg">#FFF1F5</color>
+    <color name="sakura_surface">#FFFFFF</color>
+    <color name="sakura_primary">#E36A8F</color>
+    <color name="sakura_on_primary">#FFFFFF</color>
+    <color name="sakura_container">#FFDDE8</color>
+    <color name="sakura_on_container">#4A1E2C</color>
+    <color name="sakura_secondary">#C58BA0</color>
+    <color name="sakura_text">#3B2230</color>
+    <color name="sakura_text_secondary">#7A5A66</color>
+    <color name="sakura_hint">#B08F9B</color>
+    <color name="sakura_divider">#F4D6E0</color>
+
+    <!-- 青灯 · 大乔风格 -->
+    <color name="lantern_bg">#F0FAF7</color>
+    <color name="lantern_surface">#FFFFFF</color>
+    <color name="lantern_primary">#1E8C82</color>
+    <color name="lantern_on_primary">#FFFFFF</color>
+    <color name="lantern_container">#CFF0E9</color>
+    <color name="lantern_on_container">#0F3B36</color>
+    <color name="lantern_secondary">#4E9B8F</color>
+    <color name="lantern_text">#16332F</color>
+    <color name="lantern_text_secondary">#4F7A74</color>
+    <color name="lantern_hint">#86A8A2</color>
+    <color name="lantern_divider">#D8EDE8</color>
+
+    <!-- 林鹿 · 瑶风格 -->
+    <color name="deer_bg">#F3FAF1</color>
+    <color name="deer_surface">#FFFFFF</color>
+    <color name="deer_primary">#3F8C58</color>
+    <color name="deer_on_primary">#FFFFFF</color>
+    <color name="deer_container">#DDF0DC</color>
+    <color name="deer_on_container">#1E3A26</color>
+    <color name="deer_secondary">#6FA177</color>
+    <color name="deer_text">#1E3A26</color>
+    <color name="deer_text_secondary">#567A5F</color>
+    <color name="deer_hint">#8FAF96</color>
+    <color name="deer_divider">#DCEBDC</color>
+</resources>
