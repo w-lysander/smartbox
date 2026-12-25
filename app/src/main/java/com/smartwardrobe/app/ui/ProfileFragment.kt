@@ -6,6 +6,7 @@ import com.smartwardrobe.app.data.DistrictDirectory
 import com.smartwardrobe.app.data.CityResult
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -31,6 +33,7 @@ import com.smartwardrobe.app.BuildConfig
 import com.smartwardrobe.app.WardrobeApp
 import com.smartwardrobe.app.data.BodyProfile
 import com.smartwardrobe.app.data.CityDirectory
+import com.smartwardrobe.app.data.DailyReminder
 import com.smartwardrobe.app.data.HistoryRepository
 import com.smartwardrobe.app.data.IconThemes
 import com.smartwardrobe.app.data.LocalLlm
@@ -73,6 +76,11 @@ class ProfileFragment : Fragment() {
             } else {
                 toast("未获得定位权限，可手动搜索城市")
             }
+        }
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) toast(getString(R.string.reminder_no_permission))
         }
 
     private val exportWardrobe =
@@ -141,6 +149,19 @@ class ProfileFragment : Fragment() {
         binding.switchHoliday.isChecked = prefs.holidayEnabled
         binding.switchHoliday.setOnCheckedChangeListener { _, checked ->
             prefs.holidayEnabled = checked
+        }
+        binding.switchReminder.isChecked = prefs.dailyReminder
+        binding.switchReminder.setOnCheckedChangeListener { _, checked ->
+            if (checked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            DailyReminder.setEnabled(requireContext(), checked)
+            if (checked) toast(getString(R.string.reminder_desc))
         }
         binding.btnAiConfig.setOnClickListener {
             startActivity(Intent(requireContext(), AiSettingsActivity::class.java))

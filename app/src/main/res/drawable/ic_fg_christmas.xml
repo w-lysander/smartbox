@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 树干 -->
+    <path
+        android:fillColor="#8D5524"
+        android:pathData="M50,78 h8 v9 h-8 Z" />
+
+    <!-- 三层树冠 -->
+    <path
+        android:fillColor="#2E7D46"
+        android:pathData="M54,52 L35,78 L73,78 Z" />
+    <path
+        android:fillColor="#3A9656"
+        android:pathData="M54,40 L38,64 L70,64 Z" />
+    <path
+        android:fillColor="#47A866"
+        android:pathData="M54,28 L41,50 L67,50 Z" />
+
+    <!-- 金色星星 -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M54,18 L56.8,24.6 L64,25.2 L58.6,29.8 L60.2,36.8 L54,33 L47.8,36.8 L49.4,29.8 L44,25.2 L51.2,24.6 Z" />
+
+    <!-- 装饰球 -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M48,58 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M61,68 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,72 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+
+    <!-- 飘雪 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.9"
+        android:pathData="M28,34 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M80,42 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.7"
+        android:pathData="M76,26 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.75"
+        android:pathData="M30,56 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+</vector>

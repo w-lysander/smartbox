@@ -274,13 +274,16 @@ class AiOutfitService {
         if (!config.isReady) throw IOException("图片识别需要视觉模型服务，请先在「AI 设置」里配置")
         val dataUrl = encodeImage(imagePath) ?: throw IOException("图片读取失败")
         val prompt = buildString {
-            append("请观察图片中的衣物，识别它的类型与属性。\n")
+            append("请只观察图片中的主要衣物，忽略背景、模特、衣架和其他道具。\n")
             if (note.isNotBlank()) append("用户备注：").append(note).append("\n")
-            append("分类优先从以下选择：").append(categories.joinToString("、")).append("\n")
-            append("若都不合适，可以新建一个 2-5 个字的分类（如玩偶、围巾、手套、项链）。\n")
-            append("标签优先从以下选择，最多 4 个：").append(tags.joinToString("、")).append("\n")
-            append("也可以补充 1-2 个更贴切的新标签（2-4 个字）。\n")
-            append("保暖指数为 1（很薄）到 5（很厚）；颜色用常见中文颜色名。\n")
+            append("1. 先判断主品类，优先从以下分类选择：")
+            append(categories.joinToString("、")).append("\n")
+            append("2. 若都不合适，可以新建一个 2-5 个字的分类（如玩偶、围巾、手套、项链），")
+            append("不要用「服装」「配饰」这类笼统词。\n")
+            append("3. 颜色用 2-4 个常见中文颜色名（如白色、米白、藏青、军绿），不要输出英文。\n")
+            append("4. 标签优先从以下选择，最多 4 个：").append(tags.joinToString("、")).append("\n")
+            append("5. 也可以补充 1-2 个更贴切的新标签（2-4 个字）。\n")
+            append("6. 保暖指数 1（很薄）到 5（很厚），按材质和厚度判断。\n")
             append("只输出 JSON，不要 markdown：")
             append("{\"category\":\"上衣\",\"tags\":[\"通勤\",\"百搭\"],\"warmth\":3,\"color\":\"白色\"}")
         }
@@ -508,8 +511,22 @@ class AiOutfitService {
             category = category,
             tags = tags.take(4),
             warmth = json.optInt("warmth", 3).coerceIn(1, 5),
-            color = json.optString("color").trim().take(8)
+            color = normalizeColor(json.optString("color"))
         )
+    }
+
+    /** 视觉模型偶尔会输出英文颜色，统一转成中文，避免界面显示 white、navy 这类词。 */
+    private fun normalizeColor(raw: String): String {
+        val value = raw.trim()
+        if (value.isEmpty()) return ""
+        val alias = mapOf(
+            "white" to "白色", "black" to "黑色", "gray" to "灰色", "grey" to "灰色",
+            "beige" to "米白", "cream" to "奶白", "navy" to "藏青", "blue" to "蓝色",
+            "red" to "红色", "pink" to "粉色", "green" to "绿色", "brown" to "棕色",
+            "khaki" to "卡其", "yellow" to "黄色", "purple" to "紫色", "orange" to "橙色",
+            "silver" to "银色", "gold" to "金色"
+        )
+        return alias[value.lowercase()] ?: value.take(8)
     }
 
     /** 图片压缩到最长边 768px 的 JPEG data URL，控制请求体积。 */

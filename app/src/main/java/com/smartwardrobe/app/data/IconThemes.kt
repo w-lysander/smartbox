@@ -54,6 +54,13 @@ object IconThemes {
             note = "森野绿、鹿角与落叶",
             iconRes = R.mipmap.ic_launcher_deer,
             alias = "IconDeer"
+        ),
+        AppIconTheme(
+            id = "christmas",
+            title = "圣诞 · 雪夜",
+            note = "松绿底色、金色星星与飘雪",
+            iconRes = R.mipmap.ic_launcher_christmas,
+            alias = "IconChristmas"
         )
     )
 

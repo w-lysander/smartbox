@@ -363,6 +363,14 @@
     <string name="widget_picker_title">小组件展示内容</string>
     <string name="widget_picker_hint">选择后，已添加到桌面的小组件会立即刷新</string>
     <string name="widget_changed">桌面小组件已切换为「%1$s」</string>
+
+    <string name="reminder_entry">每日穿搭提醒</string>
+    <string name="reminder_desc">每天早上 8:30 提醒你看今日穿搭</string>
+    <string name="reminder_title">今天穿什么？</string>
+    <string name="reminder_text">点开拾衣，看看按今天天气推荐的穿搭吧。</string>
+    <string name="reminder_channel">每日穿搭提醒</string>
+    <string name="reminder_channel_desc">每天早上的今日穿搭提醒</string>
+    <string name="reminder_no_permission">未获得通知权限，提醒可能不会显示</string>
     <string name="update_local_ready">已找到下载好的 %1$s 安装包，正在打开安装</string>
     <string name="update_downloading">正在下载 %1$d%%</string>
     <string name="update_download_failed">下载失败：%1$s</string>

@@ -11,6 +11,16 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.20.0",
+            date = "2026-12-25",
+            items = listOf(
+                "新增圣诞主题：圣诞红与松绿配色，桌面图标换成金色星星与圣诞树",
+                "智能识别优化：补全品类同义词，羽绒裤、雪地靴、贝雷帽等更容易识别正确",
+                "视觉识别提示更严谨，英文颜色自动转成中文",
+                "新增每日穿搭提醒，每天早上 8:30 提醒一次，可随时关闭"
+            )
+        ),
+        VersionNote(
             version = "1.19.0",
             date = "2026-12-22",
             items = listOf(

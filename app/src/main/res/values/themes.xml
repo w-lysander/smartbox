@@ -128,4 +128,20 @@
         <item name="android:colorBackground">@color/deer_bg</item>
         <item name="android:windowBackground">@drawable/bg_skin_deer</item>
     </style>
+
+    <style name="Theme.SmartWardrobe.Christmas" parent="Theme.SmartWardrobe">
+        <item name="colorPrimary">@color/christmas_primary</item>
+        <item name="colorOnPrimary">@color/christmas_on_primary</item>
+        <item name="colorPrimaryContainer">@color/christmas_container</item>
+        <item name="colorOnPrimaryContainer">@color/christmas_on_container</item>
+        <item name="colorSecondary">@color/christmas_secondary</item>
+        <item name="colorSurface">@color/christmas_surface</item>
+        <item name="colorOnSurface">@color/christmas_text</item>
+        <item name="colorOnSurfaceVariant">@color/christmas_text_secondary</item>
+        <item name="colorOutline">@color/christmas_hint</item>
+        <item name="colorOutlineVariant">@color/christmas_divider</item>
+        <item name="colorSurfaceVariant">@color/christmas_container</item>
+        <item name="android:colorBackground">@color/christmas_bg</item>
+        <item name="android:windowBackground">@drawable/bg_skin_christmas</item>
+    </style>
 </resources>

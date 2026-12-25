@@ -90,4 +90,18 @@
     <color name="deer_text_secondary">#567A5F</color>
     <color name="deer_hint">#8FAF96</color>
     <color name="deer_divider">#DCEBDC</color>
+
+    <!-- 圣诞主题：松绿、圣诞红与暖金 -->
+    <color name="christmas_bg">#FFF6F3</color>
+    <color name="christmas_surface">#FFFFFF</color>
+    <color name="christmas_primary">#B3261E</color>
+    <color name="christmas_on_primary">#FFFFFF</color>
+    <color name="christmas_container">#FBE2DD</color>
+    <color name="christmas_on_container">#4A1612</color>
+    <color name="christmas_secondary">#2E6B3E</color>
+    <color name="christmas_text">#3A1F1B</color>
+    <color name="christmas_text_secondary">#7A5B55</color>
+    <color name="christmas_hint">#A98C86</color>
+    <color name="christmas_divider">#F2DAD4</color>
+    <color name="christmas_gold">#C9A227</color>
 </resources>

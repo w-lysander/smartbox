@@ -151,6 +151,13 @@ class Prefs(context: Context) {
             sp.edit().putBoolean(KEY_HOLIDAY, value).apply()
         }
 
+    /** 每天早上 8:30 的穿搭提醒。 */
+    var dailyReminder: Boolean
+        get() = sp.getBoolean(KEY_REMINDER, false)
+        set(value) {
+            sp.edit().putBoolean(KEY_REMINDER, value).apply()
+        }
+
     var aiEnabled: Boolean
         get() = sp.getBoolean(KEY_AI_ENABLED, false)
         set(value) {
@@ -290,6 +297,7 @@ class Prefs(context: Context) {
         private const val KEY_AI_PROFILES = "ai_profiles"
         private const val KEY_TRAVEL_PLANS = "travel_plans"
         private const val KEY_HOLIDAY = "holiday_enabled"
+        private const val KEY_REMINDER = "daily_reminder"
         private const val KEY_AI_ENABLED = "ai_enabled"
         private const val KEY_AI_BASE = "ai_base_url"
         private const val KEY_AI_MODEL = "ai_model"

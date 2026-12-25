@@ -14,6 +14,7 @@ object UiSkins {
         "sakura" -> R.style.Theme_SmartWardrobe_Sakura
         "lantern" -> R.style.Theme_SmartWardrobe_Lantern
         "deer" -> R.style.Theme_SmartWardrobe_Deer
+        "christmas" -> R.style.Theme_SmartWardrobe_Christmas
         else -> R.style.Theme_SmartWardrobe
     }
 
