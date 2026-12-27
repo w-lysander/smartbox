@@ -23,6 +23,7 @@ import com.smartwardrobe.app.data.Prefs
 import com.smartwardrobe.app.data.WardrobeCatalog
 import com.smartwardrobe.app.data.WardrobeRepository
 import com.smartwardrobe.app.databinding.ActivityAddItemBinding
+import com.smartwardrobe.app.databinding.ItemThumbSmallBinding
 import com.smartwardrobe.app.model.Categories
 import com.smartwardrobe.app.model.ClothingItem
 import com.smartwardrobe.app.recommend.ClothingDraft
@@ -50,6 +51,10 @@ class AddItemActivity : AppCompatActivity() {
     private var photoPath: String? = null
     private var originalPhoto: String? = null
     private var pendingPhotoFile: File? = null
+
+    /** 套装包含的单品 id，仅分类为「套装」时使用。 */
+    private val memberIds = mutableListOf<String>()
+    private var warmthTouched = false
 
     private val takePicture =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -96,6 +101,8 @@ class AddItemActivity : AppCompatActivity() {
         binding.btnDelete.setOnClickListener { confirmDelete() }
         binding.btnAddTag.setOnClickListener { addCustomTag() }
         binding.btnRecognize.setOnClickListener { recognize() }
+        binding.btnPickMembers.setOnClickListener { showMemberPicker() }
+        binding.chipCategory.setOnCheckedStateChangeListener { _, _ -> syncSuitSection() }
         binding.etCustomTag.setOnEditorActionListener { _, _, _ ->
             addCustomTag()
             true
@@ -117,6 +124,7 @@ class AddItemActivity : AppCompatActivity() {
             bindTagChips(emptySet())
         }
         savedInstanceState?.getString(STATE_PHOTO)?.let { photoPath = it }
+        syncSuitSection()
         showPhoto()
     }
 
@@ -135,6 +143,8 @@ class AddItemActivity : AppCompatActivity() {
 
         buildCategoryChips(item.category)
         bindTagChips(item.tags.toSet())
+        memberIds.clear()
+        memberIds.addAll(item.members)
         photoPath = item.photoPath
         originalPhoto = item.photoPath
     }
@@ -152,7 +162,10 @@ class AddItemActivity : AppCompatActivity() {
     }
 
     private fun setupWarmth() {
-        binding.sliderWarmth.addOnChangeListener { _, value, _ -> updateWarmthLabel(value) }
+        binding.sliderWarmth.addOnChangeListener { _, value, fromUser ->
+            if (fromUser) warmthTouched = true
+            updateWarmthLabel(value)
+        }
         updateWarmthLabel(binding.sliderWarmth.value)
     }
 
@@ -192,6 +205,83 @@ class AddItemActivity : AppCompatActivity() {
         }
         if (!exists) addTagChip(text, true)
         binding.etCustomTag.setText("")
+    }
+
+    /** 只在分类为「套装」时展示单品选择区。 */
+    private fun syncSuitSection() {
+        val isSuit = selectedCategory() == Categories.SUIT
+        binding.layoutSuit.isVisible = isSuit
+        if (!isSuit) return
+        // 单品可能已被删除，先剔除失效 id
+        memberIds.retainAll { repository.find(it) != null }
+        renderMembers()
+    }
+
+    private fun renderMembers() {
+        val members = memberIds.mapNotNull { repository.find(it) }
+        binding.tvMembersCount.text = if (members.isEmpty()) {
+            getString(R.string.suit_members_empty)
+        } else {
+            getString(R.string.suit_members_count, members.size)
+        }
+        binding.scrollMembers.isVisible = members.isNotEmpty()
+        binding.membersContainer.removeAllViews()
+        members.forEach { item ->
+            val thumb = ItemThumbSmallBinding.inflate(
+                layoutInflater, binding.membersContainer, false
+            )
+            ImageLoader.load(thumb.ivThumb, item.photoPath)
+            binding.membersContainer.addView(thumb.root)
+        }
+    }
+
+    /** 从衣橱已有衣物中多选，组合成一套。 */
+    private fun showMemberPicker() {
+        val candidates = repository.all().filter {
+            it.category != Categories.SUIT && it.id != editing?.id
+        }
+        if (candidates.isEmpty()) {
+            toast(getString(R.string.suit_pick_empty))
+            return
+        }
+        val labels = candidates.map { "${it.name}（${it.category}）" }.toTypedArray()
+        val checked = BooleanArray(candidates.size) { candidates[it].id in memberIds }
+        val chosen = LinkedHashSet(memberIds)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.suit_pick_title)
+            .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                val id = candidates[which].id
+                if (isChecked) chosen.add(id) else chosen.remove(id)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.confirm) { _, _ ->
+                applyMembers(candidates.map { it.id }.filter { it in chosen })
+            }
+            .show()
+    }
+
+    private fun applyMembers(ids: List<String>) {
+        memberIds.clear()
+        memberIds.addAll(ids)
+        val members = memberIds.mapNotNull { repository.find(it) }
+        if (members.isEmpty()) {
+            renderMembers()
+            return
+        }
+        if (binding.etName.text.isNullOrBlank()) {
+            binding.etName.setText(members.joinToString(" + ") { it.name }.take(40))
+        }
+        if (binding.etColor.text.isNullOrBlank()) {
+            members.firstOrNull { it.colorName.isNotBlank() }?.colorName?.let {
+                binding.etColor.setText(it)
+            }
+        }
+        if (!warmthTouched) {
+            val average = members.map { it.warmth }.average().roundToInt().coerceIn(1, 5)
+            binding.sliderWarmth.value = average.toFloat()
+            updateWarmthLabel(average.toFloat())
+        }
+        renderMembers()
     }
 
     private fun selectedTags(): List<String> {
@@ -382,6 +472,8 @@ class AddItemActivity : AppCompatActivity() {
         val note = binding.etNote.text?.toString()?.trim().orEmpty()
         val tags = selectedTags()
         val favorite = binding.switchFavorite.isChecked
+        val members = if (category == Categories.SUIT) memberIds.toList() else emptyList()
+        val cover = if (category == Categories.SUIT) suitCover() else photoPath
 
         val current = editing
         if (current == null) {
@@ -392,9 +484,10 @@ class AddItemActivity : AppCompatActivity() {
                     tags = tags,
                     warmth = warmth,
                     colorName = color,
-                    photoPath = photoPath,
+                    photoPath = cover,
                     note = note,
-                    favorite = favorite
+                    favorite = favorite,
+                    members = members
                 )
             )
         } else {
@@ -405,16 +498,31 @@ class AddItemActivity : AppCompatActivity() {
                     tags = tags,
                     warmth = warmth,
                     colorName = color,
-                    photoPath = photoPath,
+                    photoPath = cover,
                     note = note,
-                    favorite = favorite
+                    favorite = favorite,
+                    members = members
                 )
             )
             val old = originalPhoto
-            if (old != null && old != photoPath) runCatching { File(old).delete() }
+            if (old != null && old != cover) runCatching { File(old).delete() }
         }
         toast("已保存")
         finish()
+    }
+
+    /** 套装没有单独拍照时，用第一件单品的照片做封面，并复制一份避免删除单品后封面丢失。 */
+    private fun suitCover(): String? {
+        photoPath?.let { return it }
+        val first = memberIds.firstNotNullOfOrNull { repository.find(it)?.photoPath }
+            ?: return null
+        return runCatching {
+            val source = File(first)
+            if (!source.exists()) return null
+            val destination = PhotoStore.newPhotoFile(this)
+            source.copyTo(destination, overwrite = true)
+            destination.absolutePath
+        }.getOrNull()
     }
 
     private fun confirmDelete() {

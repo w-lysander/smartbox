@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.smartwardrobe.app.R
 import com.smartwardrobe.app.databinding.ItemClothingGridBinding
+import com.smartwardrobe.app.model.Categories
 import com.smartwardrobe.app.model.ClothingItem
 import com.smartwardrobe.app.util.ImageLoader
 
@@ -24,7 +25,12 @@ class ClothingAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
         holder.binding.tvName.text = item.name
-        holder.binding.tvMeta.text = "${item.category} · 保暖 ${item.warmth}"
+        val context = holder.binding.root.context
+        holder.binding.tvMeta.text = if (item.category == Categories.SUIT && item.members.isNotEmpty()) {
+            context.getString(R.string.suit_meta, item.members.size)
+        } else {
+            "${item.category} · 保暖 ${item.warmth}"
+        }
         holder.binding.tvCategoryBadge.text = item.category
         ImageLoader.load(holder.binding.ivThumb, item.photoPath)
 

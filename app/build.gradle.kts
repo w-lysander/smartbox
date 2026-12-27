@@ -12,8 +12,8 @@ android {
         applicationId = "com.smartwardrobe.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 30
-        versionName = "1.20.0"
+        versionCode = 31
+        versionName = "1.20.1"
         manifestPlaceholders["appLabel"] = "拾衣"
 
         // 端侧推理只保留手机常用的两种 ABI

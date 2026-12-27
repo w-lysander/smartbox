@@ -17,6 +17,8 @@ data class ClothingItem(
     val photoPath: String? = null,
     val note: String = "",
     val favorite: Boolean = false,
+    /** 套装包含的单品 id，非套装分类为空。 */
+    val members: List<String> = emptyList(),
     val createdAt: Long = System.currentTimeMillis()
 ) {
 
@@ -30,6 +32,7 @@ data class ClothingItem(
         put("photo", photoPath.orEmpty())
         put("note", note)
         put("favorite", favorite)
+        put("members", JSONArray(members))
         put("createdAt", createdAt)
     }
 
@@ -42,6 +45,13 @@ data class ClothingItem(
                     if (tag.isNotBlank()) tags.add(tag)
                 }
             }
+            val members = mutableListOf<String>()
+            json.optJSONArray("members")?.let { array ->
+                for (i in 0 until array.length()) {
+                    val id = array.optString(i)
+                    if (id.isNotBlank() && id !in members) members.add(id)
+                }
+            }
             return ClothingItem(
                 id = json.optString("id").ifBlank { UUID.randomUUID().toString() },
                 name = json.optString("name"),
@@ -52,6 +62,7 @@ data class ClothingItem(
                 photoPath = json.optString("photo").takeIf { it.isNotBlank() },
                 note = json.optString("note"),
                 favorite = json.optBoolean("favorite", false),
+                members = members,
                 createdAt = json.optLong("createdAt", System.currentTimeMillis())
             )
         }

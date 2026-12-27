@@ -371,6 +371,16 @@
     <string name="reminder_channel">每日穿搭提醒</string>
     <string name="reminder_channel_desc">每天早上的今日穿搭提醒</string>
     <string name="reminder_no_permission">未获得通知权限，提醒可能不会显示</string>
+
+    <string name="confirm">确定</string>
+    <string name="suit_members_title">套装单品</string>
+    <string name="suit_members_desc">从衣橱中已添加的衣物里挑选，组合成一套</string>
+    <string name="suit_pick_members">选择单品</string>
+    <string name="suit_members_empty">还没选入单品</string>
+    <string name="suit_members_count">已选 %1$d 件</string>
+    <string name="suit_pick_title">选择套装单品</string>
+    <string name="suit_pick_empty">衣橱里还没有可选的单品，先去添加几件衣物吧</string>
+    <string name="suit_meta">套装 · %1$d 件</string>
     <string name="update_local_ready">已找到下载好的 %1$s 安装包，正在打开安装</string>
     <string name="update_downloading">正在下载 %1$d%%</string>
     <string name="update_download_failed">下载失败：%1$s</string>

@@ -11,6 +11,15 @@ object Changelog {
 
     val NOTES = listOf(
         VersionNote(
+            version = "1.20.1",
+            date = "2026-12-27",
+            items = listOf(
+                "新增「套装」组合：添加衣物时选择套装分类，可从衣橱已添加的衣物中多选单品组合成一套",
+                "套装自动汇总名称、颜色与平均保暖度，没有单独拍照时自动用第一件单品做封面",
+                "衣橱卡片显示套装包含的件数，点开套装可随时增删单品"
+            )
+        ),
+        VersionNote(
             version = "1.20.0",
             date = "2026-12-25",
             items = listOf(
